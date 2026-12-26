@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentino Logística | Paquetería y Encomiendas</title>
+    <style>
+        :root {
+            --azul-oscuro: #0F233C;
+            --azul-medio: #1E3A8A;
+            --amarillo: #FACC15;
+            --fondo: #F3F4F6;
+            --texto: #1F2937;
+            --blanco: #FFFFFF;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: var(--fondo); color: var(--texto); line-height: 1.5; }
+        header {
+            background: linear-gradient(135deg, #091526, var(--azul-oscuro));
+            color: var(--blanco);
+            padding: 2rem 1rem 2.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--amarillo);
+        }
+        .logo-circulo {
+            width: 130px; height: 130px; margin: 0 auto 1rem;
+            border-radius: 50%; border: 3px solid var(--amarillo);
+            background: var(--azul-medio); display: flex; align-items: center;
+            justify-content: center; overflow: hidden; box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+        .logo-circulo img { width: 100%; height: 100%; object-fit: cover; }
+        header h1 { font-size: 2rem; text-transform: uppercase; letter-spacing: 1px; }
+        header span { color: var(--amarillo); }
+        header p { max-width: 580px; margin: 0.5rem auto 1.4rem; opacity: 0.9; font-size: 1.05rem; }
+        .btn-cta {
+            display: inline-block; background: var(--amarillo); color: var(--azul-oscuro);
+            font-weight: bold; padding: 0.85rem 1.6rem; border-radius: 8px; text-decoration: none;
+        }
+        .contenedor { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
+        .caja-presentacion {
+            background: var(--blanco); padding: 1.5rem; border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06); border-left: 5px solid var(--amarillo);
+            margin-bottom: 2.2rem; text-align: center;
+        }
+        .caja-presentacion h2 { margin-bottom: 0.5rem; font-size: 1.45rem; color: var(--azul-oscuro); }
+        .caja-presentacion p { color: #374151; max-width: 740px; margin: 0 auto; font-size: 1rem; }
+        h2 { text-align: center; color: var(--azul-oscuro); font-size: 1.65rem; margin-bottom: 1.3rem; }
+        .grid-zonas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
+        .card-zona {
+            background: var(--blanco); border-radius: 10px; padding: 1.3rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06); border-top: 5px solid var(--azul-medio);
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card-zona.destacada { border-top-color: var(--amarillo); }
+        .card-zona h3 { color: var(--azul-oscuro); font-size: 1.15rem; margin-bottom: 0.4rem; }
+        .card-zona p { font-size: 0.9rem; color: #4B5563; margin-bottom: 0.8rem; }
+        .precio { font-size: 1.75rem; font-weight: bold; color: var(--azul-oscuro); }
+        .nota-tarifas { text-align: center; font-size: 0.9rem; color: #4B5563; margin: -1.5rem 0 2.5rem; }
+        .caja-form {
+            background: var(--blanco); padding: 1.6rem; border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); max-width: 680px; margin: 0 auto;
+        }
+        .subtitulo-form {
+            background: var(--azul-oscuro); color: var(--blanco); padding: 0.4rem 0.75rem;
+            border-radius: 5px; font-size: 0.9rem; font-weight: bold; margin: 1.2rem 0 0.8rem;
+            border-left: 4px solid var(--amarillo);
+        }
+        .fila-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+        @media (max-width: 600px) { .fila-2 { grid-template-columns: 1fr; } }
+        .campo { margin-bottom: 0.9rem; }
+        label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+        input, select { width: 100%; padding: 0.7rem; border: 1px solid #D1D5DB; border-radius: 7px; font-size: 0.95rem; }
+        .btn-enviar {
+            width: 100%; background: #16A34A; color: var(--blanco); border: none;
+            padding: 0.95rem; font-size: 1.05rem; font-weight: bold; border-radius: 8px;
+            cursor: pointer; margin-top: 0.8rem;
+        }
+        #comprobanteBox {
+            display: none; max-width: 680px; margin: 1.8rem auto 0; background: var(--blanco);
+            border: 2px solid var(--azul-oscuro); border-radius: 10px; padding: 1.3rem;
+        }
+        .comp-top { border-bottom: 3px solid var(--amarillo); padding-bottom: 0.8rem; margin-bottom: 0.8rem; display: flex; justify-content: space-between; align-items: center; }
+        .comp-bloque { border: 1px solid #D1D5DB; border-radius: 6px; padding: 0.7rem; margin-bottom: 0.7rem; background: #F9FAFB; font-size: 0.9rem; }
+        .comp-bloque h4 { background: var(--azul-oscuro); color: var(--blanco); padding: 0.2rem 0.5rem; margin: -0.7rem -0.7rem 0.5rem; font-size: 0.8rem; }
+        .guia-box { background: var(--amarillo); color: var(--azul-oscuro); text-align: center; padding: 0.7rem; border-radius: 6px; font-weight: bold; }
+        .guia-num { font-family: monospace; font-size: 1.25rem; display: block; letter-spacing: 2px; }
+        .btns-comp { display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap; }
+        .btn-print { flex: 1; background: var(--azul-oscuro); color: var(--blanco); border: none; padding: 0.8rem; border-radius: 7px; font-weight: bold; cursor: pointer; }
+        .btn-wa { flex: 1; background: #16A34A; color: var(--blanco); text-decoration: none; text-align: center; padding: 0.8rem; border-radius: 7px; font-weight: bold; }
+        @media print {
+            body * { visibility: hidden; }
+            #comprobanteBox, #comprobanteBox * { visibility: visible; }
+            #comprobanteBox { position: absolute; left: 0; top: 0; width: 100%; border: 2px solid #000; }
+            .btns-comp { display: none !important; }
+        }
+        footer { text-align: center; padding: 2rem 1rem; color: #6B7280; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-circulo">
+            <img src="logo.jpg" alt="Valentino Logística" onerror="this.style.display='none'">
+        </div>
+        <h1>VALENTINO <span>LOGÍSTICA</span></h1>
+        <p>Paquetería y encomiendas en CABA, Zona Norte y Zona Oeste hasta Pilar.</p>
+        <a href="#pedir" class="btn-cta">Cotizar y Pedir Envío</a>
+    </header>
+
+    <div class="contenedor">
+        <div class="caja-presentacion">
+            <h2>Sobre Nosotros</h2>
+            <p>Somos un nuevo servicio de logística en constante crecimiento, comprometido con brindar soluciones rápidas y confiables puerta a puerta. Creemos que la <strong>responsabilidad en cada entrega es el pilar que nos hace crecer</strong> junto a cada cliente que confía en nosotros.</p>
+        </div>
+
+             <div style="background:#FEF3C7; border:2px solid #F59E0B; border-left:6px solid #D97706; color:#92400E; padding:1rem 1.2rem; border-radius:10px; margin-bottom:1.8rem; font-size:0.95rem;">
+            <strong>Aviso por Condiciones Climáticas (Días de Lluvia):</strong><br>
+            En caso de lluvias intensas o tormentas, los horarios de retiro y entrega pueden sufrir demoras o reprogramarse para garantizar la integridad de tu paquete y la seguridad de nuestros repartidores. En días de lluvia rige un <strong>recargo climático del 20 %</strong> sobre la tarifa habitual.
+        </div>
+   <h2>Tarifas por Zona (Envíos en el Día)</h2>
+        <div class="grid-zonas">
+            <div class="card-zona">
+                <div><h3>Zona 1 - Local</h3><p>Grand Bourg, Tortuguitas, Pablo Nogués, Los Polvorines, José C. Paz.</p></div>
+                <div class="precio">$4.200</div>
+            </div>
+            <div class="card-zona destacada">
+                <div><h3>Zona 2 - Corredor Norte</h3><p>San Miguel, Muñiz, Bella Vista, Don Torcuato, San Isidro, Vte. López, Tigre.</p></div>
+                <div class="precio">$5.500</div>
+            </div>
+            <div class="card-zona">
+                <div><h3>Zona 3 - Capital (CABA)</h3><p>Todos los barrios de Capital Federal (retiro o entrega programada).</p></div>
+                <div class="precio">$6.200</div>
+            </div>
+            <div class="card-zona">
+                <div><h3>Zona 4 - Oeste / Pilar</h3><p>Pilar, Del Viso, Derqui, Moreno, Morón, Castelar, Ituzaingó.</p></div>
+                <div class="precio">$8.200</div>
+            </div>
+        </div>
+        <p class="nota-tarifas">* Servicios urgentes / directos en el momento se cotizan a <strong>$1.300 por km</strong>. Descuentos a comercios por cantidad.</p>
+        <div id="pedir" class="caja-form">
+            <h2>Solicitar Retiro y Generar Guía</h2>
+            <form onsubmit="generarEnvio(event)">
+                <div class="subtitulo-form">1. REMITENTE (QUIEN ENVÍA)</div>
+                <div class="fila-2">
+                    <div class="campo"><label>Nombre o Comercio *</label><input type="text" id="rNom" required placeholder="Ej. Tienda Norte"></div>
+                    <div class="campo"><label>Tu WhatsApp *</label><input type="tel" id="rTel" required placeholder="Ej. 11 1234-5678"></div>
+                </div>
+                <div class="campo"><label>Dirección de Retiro *</label><input type="text" id="rDir" required placeholder="Calle, altura y localidad"></div>
+
+                <div class="subtitulo-form">2. DESTINATARIO (QUIEN RECIBE)</div>
+                <div class="fila-2">
+                    <div class="campo"><label>Nombre y Apellido *</label><input type="text" id="dNom" required placeholder="Ej. Juan Pérez"></div>
+                    <div class="campo"><label>Teléfono Destinatario *</label><input type="tel" id="dTel" required placeholder="Ej. 11 9876-5432"></div>
+                </div>
+                <div class="campo"><label>Dirección de Entrega *</label><input type="text" id="dDir" required placeholder="Calle, altura y localidad"></div>
+                <div class="campo"><label>Referencias / Horario</label><input type="text" id="dRef" placeholder="Ej. Portón negro, timbre B"></div>
+
+                <div class="subtitulo-form">3. ZONA Y PAGO</div>
+                <div class="fila-2">
+                    <div class="campo">
+                        <label>Zona de Destino *</label>
+                        <select id="zona" required>
+                            <option value="Zona 1 - Local ($4.200)">Zona 1 - Local ($4.200)</option>
+                            <option value="Zona 2 - Corredor Norte ($5.500)">Zona 2 - Corredor Norte ($5.500)</option>
+                            <option value="Zona 3 - Capital CABA ($6.200)">Zona 3 - Capital CABA ($6.200)</option>
+                            <option value="Zona 4 - Oeste / Pilar ($8.200)">Zona 4 - Oeste / Pilar ($8.200)</option>
+                            <option value="Servicio Urgente Directo ($1.300/km)">Servicio Urgente Directo ($1.300/km)</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label>Forma de Pago *</label>
+                        <select id="pago" required>
+                            <option value="Envío Pago (Abona Remitente)">Envío Pago (Abona Remitente)</option>
+                            <option value="Cobrar en Destino (Contraentrega)">Cobrar en Destino (Contraentrega)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="fila-2">
+                    <div class="campo"><label>Contenido / Tamaño *</label><input type="text" id="cont" required placeholder="Ej. Caja chica / Sobre"></div>
+                    <div class="campo"><label>Bultos</label><input type="number" id="bultos" value="1" min="1"></div>
+                </div>
+                <button type="submit" class="btn-enviar">Confirmar y Generar Comprobante</button>
+            </form>
+        </div>
+
+        <div id="comprobanteBox">
+            <div class="comp-top">
+                <div><strong style="color:#0F233C;font-size:1.1rem;">VALENTINO LOGÍSTICA</strong><br><small>WhatsApp: 11 2714-7864</small></div>
+                <div style="text-align:right;font-size:0.85rem;"><strong>Fecha:</strong> <span id="cFecha"></span></div>
+            </div>
+            <div class="comp-bloque"><h4>REMITENTE</h4><p id="cRem"></p></div>
+            <div class="comp-bloque"><h4>DESTINATARIO</h4><p id="cDest"></p></div>
+            <div class="comp-bloque"><h4>DETALLE DEL ENVÍO</h4><p id="cDet"></p></div>
+            <div class="guia-box">N° DE GUÍA / SEGUIMIENTO:<span class="guia-num" id="cGuia"></span></div>
+            <div class="btns-comp">
+                <button type="button" class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+                <a id="cWaLink" href="#" target="_blank" class="btn-wa">Enviar por WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 Valentino Logística • WhatsApp: 11 2714-7864 • @valentino.logistica</footer>
+
+    <script>
+        function generarEnvio(e) {
+            e.preventDefault();
+            const tel = "5491127147864";
+            const rNom = document.getElementById("rNom").value, rTel = document.getElementById("rTel").value, rDir = document.getElementById("rDir").value;
+            const dNom = document.getElementById("dNom").value, dTel = document.getElementById("dTel").value, dDir = document.getElementById("dDir").value;
+            const dRef = document.getElementById("dRef").value || "Sin referencias";
+            const zona = document.getElementById("zona").value, pago = document.getElementById("pago").value;
+            const cont = document.getElementById("cont").value, bultos = document.getElementById("bultos").value;
+            const hoy = new Date(), fecha = hoy.toLocaleDateString('es-AR');
+            const guia = `VLT-${hoy.getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
+
+            document.getElementById("cFecha").innerText = fecha;
+            document.getElementById("cRem").innerHTML = `<strong>${rNom}</strong> (${rTel})<br>Origen: ${rDir}`;
+            document.getElementById("cDest").innerHTML = `<strong>${dNom}</strong> (${dTel})<br>Entrega: ${dDir}<br>Ref: ${dRef}`;
+            document.getElementById("cDet").innerHTML = `Tarifa: <strong>${zona}</strong><br>Pago: ${pago} | Paquete: ${cont} (${bultos} bulto/s)`;
+            document.getElementById("cGuia").innerText = guia;
+
+            const box = document.getElementById("comprobanteBox");
+            box.style.display = "block";
+            box.scrollIntoView({ behavior: 'smooth' });
+            const msg = `*NUEVO PEDIDO - VALENTINO LOGISTICA*%0A- *Guia:* ${guia}%0A- *Fecha:* ${fecha}%0A%0A- *Remitente:* ${rNom} (${rTel})%0A- *Retiro:* ${rDir}%0A%0A- *Destinatario:* ${dNom} (${dTel})%0A- *Entrega:* ${dDir}%0A- *Ref:* ${dRef}%0A%0A- *Tarifa:* ${zona}%0A- *Pago:* ${pago}%0A- *Detalle:* ${cont} (${bultos} bulto/s)`;
+            const url = `https://wa.me/${tel}?text=${msg}`;
+
+            document.getElementById("cWaLink").href = url;
+        }
+        
+            
+    </script>
+</body>
+</html>
